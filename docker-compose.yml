@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - DATABASE_PATH=/app/database/automation.db
+    volumes:
+      - ./backend:/app
+      - ./database:/app/database
+    working_dir: /app
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:3001
+    volumes:
+      - ./frontend:/app
+    working_dir: /app
+    depends_on:
+      - backend
+
+  # SQLiteはファイルベースなので追加サービスなし
+  # 必要に応じてPgSQLやMySQLに変更可能
+
+volumes:
+  database:
+    driver: local

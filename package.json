@@ -1,0 +1,21 @@
+{
+  "name": "auto-mailer-formbot",
+  "version": "1.0.0",
+  "description": "メール送信自動化 + 企業サイト問い合わせフォーム自動送信ツール",
+  "scripts": {
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "build": "cd frontend && npm run build",
+    "start": "cd backend && npm start",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down"
+  },
+  "keywords": ["automation", "email", "form", "scraper"],
+  "author": "Clawdy",
+  "license": "MIT",
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
